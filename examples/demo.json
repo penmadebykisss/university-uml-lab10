@@ -1,0 +1,109 @@
+{
+  "university": "Учебный университет",
+  "commands": [
+    {
+      "action": "employee",
+      "role": "administrative",
+      "ssn": "DEMO-001",
+      "name": "Алексей Орлов",
+      "email": "orlov@example.invalid"
+    },
+    {
+      "action": "faculty",
+      "name": "ФКН",
+      "dean_ssn": "DEMO-001",
+      "institute_name": "Информационные системы",
+      "address": "Учебный корпус, кабинет 201"
+    },
+    {
+      "action": "institute",
+      "faculty": "ФКН",
+      "name": "Программная инженерия",
+      "address": "Учебный корпус, кабинет 202"
+    },
+    {
+      "action": "employee",
+      "role": "lecturer",
+      "ssn": "DEMO-002",
+      "name": "Мария Белова",
+      "email": "belova@example.invalid",
+      "field_of_study": "Моделирование информационных систем",
+      "institutes": [
+        [
+          "ФКН",
+          "Информационные системы"
+        ]
+      ]
+    },
+    {
+      "action": "employee",
+      "role": "research",
+      "ssn": "DEMO-003",
+      "name": "Дмитрий Волков",
+      "email": "volkov@example.invalid",
+      "field_of_study": "Анализ данных",
+      "institutes": [
+        [
+          "ФКН",
+          "Информационные системы"
+        ],
+        [
+          "ФКН",
+          "Программная инженерия"
+        ]
+      ]
+    },
+    {
+      "action": "employee",
+      "role": "lecturer",
+      "ssn": "DEMO-004",
+      "name": "Елена Миронова",
+      "email": "mironova@example.invalid",
+      "field_of_study": "Программная инженерия",
+      "institutes": [
+        [
+          "ФКН",
+          "Программная инженерия"
+        ]
+      ]
+    },
+    {
+      "action": "dean",
+      "faculty_name": "ФКН",
+      "ssn": "DEMO-002"
+    },
+    {
+      "action": "project",
+      "name": "Цифровой кампус",
+      "starting_date": "2026-09-01",
+      "end_date": "2027-06-30"
+    },
+    {
+      "action": "participation",
+      "ssn": "DEMO-002",
+      "project_name": "Цифровой кампус",
+      "hours": 80
+    },
+    {
+      "action": "participation",
+      "ssn": "DEMO-003",
+      "project_name": "Цифровой кампус",
+      "hours": 120
+    },
+    {
+      "action": "course",
+      "id": "UML-101",
+      "name": "UML-моделирование",
+      "weekly_duration": 4,
+      "lecturer_ssn": "DEMO-002"
+    },
+    {
+      "action": "teach",
+      "id": "UML-101",
+      "lecturer_ssn": "DEMO-004"
+    },
+    {
+      "action": "summary"
+    }
+  ]
+}

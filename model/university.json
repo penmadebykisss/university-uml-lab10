@@ -1,0 +1,419 @@
+{
+  "classes": [
+    {
+      "name": "Employee",
+      "bases": [
+        "ABC"
+      ],
+      "abstract": true,
+      "fields": [
+        {
+          "name": "ssn",
+          "type": "str"
+        },
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "email",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "role",
+          "args": "self",
+          "returns": "str",
+          "decorators": [
+            "abstractmethod"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AdministrativeEmployee",
+      "bases": [
+        "Employee"
+      ],
+      "abstract": false,
+      "fields": [],
+      "methods": [
+        {
+          "name": "role",
+          "args": "self",
+          "returns": "str",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "Institute",
+      "bases": [],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "address",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "ResearchAssociate",
+      "bases": [
+        "Employee"
+      ],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "field_of_study",
+          "type": "str"
+        },
+        {
+          "name": "institutes",
+          "type": "list[Institute]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "role",
+          "args": "self",
+          "returns": "str",
+          "decorators": []
+        },
+        {
+          "name": "attach_to",
+          "args": "self, institute: Institute",
+          "returns": "None",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "Lecturer",
+      "bases": [
+        "ResearchAssociate"
+      ],
+      "abstract": false,
+      "fields": [],
+      "methods": [
+        {
+          "name": "role",
+          "args": "self",
+          "returns": "str",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "Faculty",
+      "bases": [],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "dean",
+          "type": "Employee"
+        },
+        {
+          "name": "institutes",
+          "type": "list[Institute]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "add_institute",
+          "args": "self, name: str, address: str",
+          "returns": "Institute",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "bases": [],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "starting_date",
+          "type": "date"
+        },
+        {
+          "name": "end_date",
+          "type": "date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "Participation",
+      "bases": [],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "researcher",
+          "type": "ResearchAssociate"
+        },
+        {
+          "name": "project",
+          "type": "Project"
+        },
+        {
+          "name": "hours",
+          "type": "float"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "bases": [],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "weekly_duration",
+          "type": "float"
+        },
+        {
+          "name": "lecturers",
+          "type": "list[Lecturer]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__post_init__",
+          "args": "self",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "add_lecturer",
+          "args": "self, lecturer: Lecturer",
+          "returns": "None",
+          "decorators": []
+        }
+      ]
+    },
+    {
+      "name": "University",
+      "bases": [],
+      "abstract": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "employees",
+          "type": "dict[str, Employee]",
+          "default": "field(default_factory=dict)"
+        },
+        {
+          "name": "faculties",
+          "type": "dict[str, Faculty]",
+          "default": "field(default_factory=dict)"
+        },
+        {
+          "name": "projects",
+          "type": "dict[str, Project]",
+          "default": "field(default_factory=dict)"
+        },
+        {
+          "name": "courses",
+          "type": "dict[str, Course]",
+          "default": "field(default_factory=dict)"
+        },
+        {
+          "name": "participations",
+          "type": "list[Participation]",
+          "default": "field(default_factory=list)"
+        }
+      ],
+      "methods": [
+        {
+          "name": "number_of_employees",
+          "args": "self",
+          "returns": "int",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "name": "register_employee",
+          "args": "self, employee: Employee",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "create_faculty",
+          "args": "self, name: str, dean_ssn: str, institute_name: str, address: str",
+          "returns": "Faculty",
+          "decorators": []
+        },
+        {
+          "name": "set_dean",
+          "args": "self, faculty_name: str, ssn: str",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "create_project",
+          "args": "self, name: str, starting_date: date, end_date: date",
+          "returns": "Project",
+          "decorators": []
+        },
+        {
+          "name": "assign_project",
+          "args": "self, ssn: str, project_name: str, hours: float",
+          "returns": "Participation",
+          "decorators": []
+        },
+        {
+          "name": "create_course",
+          "args": "self, id: str, name: str, weekly_duration: float, lecturer_ssn: str",
+          "returns": "Course",
+          "decorators": []
+        },
+        {
+          "name": "assign_course",
+          "args": "self, id: str, lecturer_ssn: str",
+          "returns": "None",
+          "decorators": []
+        },
+        {
+          "name": "summary",
+          "args": "self",
+          "returns": "str",
+          "decorators": []
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    [
+      "University",
+      "\"1\" *-- \"0..*\"",
+      "Faculty",
+      "faculties"
+    ],
+    [
+      "University",
+      "\"1\" o-- \"0..*\"",
+      "Employee",
+      "employees"
+    ],
+    [
+      "University",
+      "\"1\" o-- \"0..*\"",
+      "Project",
+      "projects"
+    ],
+    [
+      "University",
+      "\"1\" o-- \"0..*\"",
+      "Course",
+      "courses"
+    ],
+    [
+      "University",
+      "\"1\" *-- \"0..*\"",
+      "Participation",
+      "participations"
+    ],
+    [
+      "Faculty",
+      "\"1\" *-- \"1..*\"",
+      "Institute",
+      "institutes"
+    ],
+    [
+      "Faculty",
+      "\"0..1\" --> \"1\"",
+      "Employee",
+      "dean"
+    ],
+    [
+      "Institute",
+      "\"1..*\" o-- \"0..*\"",
+      "ResearchAssociate",
+      "affiliation"
+    ],
+    [
+      "Participation",
+      "\"0..*\" --> \"1\"",
+      "ResearchAssociate",
+      "researcher"
+    ],
+    [
+      "Participation",
+      "\"0..*\" --> \"1\"",
+      "Project",
+      "project"
+    ],
+    [
+      "Course",
+      "\"0..*\" --> \"1..*\"",
+      "Lecturer",
+      "lecturers"
+    ]
+  ]
+}

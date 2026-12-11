@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+title UC05: регистрация участия в научном проекте
+start
+:Оператор вводит код сотрудника,\nназвание проекта и часы;
+:University находит сотрудника и проект;
+if (Есть отсутствующий объект?) then (да)
+ :Вернуть KeyError;
+ stop
+endif
+if (Сотрудник не ResearchAssociate?) then (да)
+ :Вернуть ошибку типа сотрудника;
+ stop
+endif
+if (Такое участие уже существует?) then (да)
+ :Вернуть ошибку повторного участия;
+ stop
+endif
+:Создать Participation;\n__post_init__ проверяет часы;
+if (Часы неконечны или не положительны?) then (да)
+ :Вернуть ошибку часов;
+ stop
+endif
+:University добавляет participation\nв participations;
+:Вернуть подтверждение оператору;
+stop
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+title UC05: зарегистрировать участие научного сотрудника в проекте
+autonumber
+actor "Оператор" as Operator
+participant "university : University" as U
+participant "researcher : ResearchAssociate" as R
+participant "project : Project" as P
+Operator -> U : assign_project(ssn, project_name, hours)
+activate U
+note right of U
+Проверить существование объектов,
+тип ResearchAssociate и отсутствие
+повторного участия.
+end note
+alt сотрудник/проект не найден или тип/участие недопустимы
+ U --> Operator : KeyError / ValueError
+else объекты найдены и участие уникально
+ create participant "participation : Participation" as A
+ U -> A : __init__(researcher, project, hours)
+ activate A
+ A -> A : __post_init__()
+ alt hours не является конечным положительным числом
+  A --> U : ValueError
+  U --> Operator : ValueError
+ else hours > 0 и конечно
+  A --> U : participation
+  note right of U : Добавить participation в participations
+  U --> Operator : participation
+ end
+ deactivate A
+end
+deactivate U
+@enduml

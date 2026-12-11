@@ -1,0 +1,92 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+hide empty members
+
+title Проектная модель
+abstract class Employee {
+  + ssn : str
+  + name : str
+  + email : str
+  + __post_init__() : None
+  + {abstract} role() : str
+}
+class AdministrativeEmployee {
+  + role() : str
+}
+Employee <|-- AdministrativeEmployee
+class Institute {
+  + name : str
+  + address : str
+  + __post_init__() : None
+}
+class ResearchAssociate {
+  + field_of_study : str
+  + institutes : list[Institute]
+  + __post_init__() : None
+  + role() : str
+  + attach_to(institute: Institute) : None
+}
+Employee <|-- ResearchAssociate
+class Lecturer {
+  + role() : str
+}
+ResearchAssociate <|-- Lecturer
+class Faculty {
+  + name : str
+  + dean : Employee
+  + institutes : list[Institute]
+  + __post_init__() : None
+  + add_institute(name: str, address: str) : Institute
+}
+class Project {
+  + name : str
+  + starting_date : date
+  + end_date : date
+  + __post_init__() : None
+}
+class Participation {
+  + researcher : ResearchAssociate
+  + project : Project
+  + hours : float
+  + __post_init__() : None
+}
+class Course {
+  + id : str
+  + name : str
+  + weekly_duration : float
+  + lecturers : list[Lecturer]
+  + __post_init__() : None
+  + add_lecturer(lecturer: Lecturer) : None
+}
+class University {
+  + name : str
+  + employees : dict[str, Employee]
+  + faculties : dict[str, Faculty]
+  + projects : dict[str, Project]
+  + courses : dict[str, Course]
+  + participations : list[Participation]
+  + /number_of_employees : int
+  + register_employee(employee: Employee) : None
+  + create_faculty(name: str, dean_ssn: str, institute_name: str, address: str) : Faculty
+  + set_dean(faculty_name: str, ssn: str) : None
+  + create_project(name: str, starting_date: date, end_date: date) : Project
+  + assign_project(ssn: str, project_name: str, hours: float) : Participation
+  + create_course(id: str, name: str, weekly_duration: float, lecturer_ssn: str) : Course
+  + assign_course(id: str, lecturer_ssn: str) : None
+  + summary() : str
+}
+University "1" *-- "0..*" Faculty : faculties
+University "1" o-- "0..*" Employee : employees
+University "1" o-- "0..*" Project : projects
+University "1" o-- "0..*" Course : courses
+University "1" *-- "0..*" Participation : participations
+Faculty "1" *-- "1..*" Institute : institutes
+Faculty "0..1" --> "1" Employee : dean
+Institute "1..*" o-- "0..*" ResearchAssociate : affiliation
+Participation "0..*" --> "1" ResearchAssociate : researcher
+Participation "0..*" --> "1" Project : project
+Course "0..*" --> "1..*" Lecturer : lecturers
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+left to right direction
+title Университетская информационная система — реализованные цели
+actor "Оператор университета" as Operator
+actor "Научный сотрудник" as Reader
+rectangle "Университетская информационная система" {
+ usecase "UC01\nВести структуру университета" as UC01
+ usecase "UC02\nРегистрировать сотрудника" as UC02
+ usecase "UC03\nНазначить декана" as UC03
+ usecase "UC04\nЗарегистрировать научный проект" as UC04
+ usecase "UC05\nЗарегистрировать участие\nсотрудника в проекте" as UC05
+ usecase "UC06\nСоздать учебный курс" as UC06
+ usecase "UC07\nНазначить преподавателя\nна существующий курс" as UC07
+ usecase "UC08\nПросмотреть сводку" as UC08
+}
+Operator -- UC01
+Operator -- UC02
+Operator -- UC03
+Operator -- UC04
+Operator -- UC05
+Operator -- UC06
+Operator -- UC07
+Operator -- UC08
+Reader -- UC08
+note bottom of Reader
+Роли описывают взаимодействие с программой.
+Аутентификация и разграничение доступа
+не входят в эту учебную реализацию.
+end note
+@enduml
